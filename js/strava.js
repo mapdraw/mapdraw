@@ -521,7 +521,7 @@ function displayActivitiesOnMap(activities) {
           // (see config.js data model), so GeoJSON export is a complete backup.
           properties: {
             ...activity,
-            stravaId: activity.id,
+            stravaId: activity.id_str,
           },
         };
         polyline.internal = { pathType: "strava" };
@@ -534,7 +534,7 @@ function displayActivitiesOnMap(activities) {
         selectOnClick(polyline);
         stravaActivitiesLayer.addLayer(polyline);
       } catch (e) {
-        console.warn("Could not decode polyline for activity:", activity.id, e);
+        console.warn("Could not decode polyline for activity:", activity.id_str, e);
       }
     }
   });
